@@ -10,9 +10,9 @@ namespace Drupal\agile_slide_viewer\Services;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
-use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManager;
 use Drupal\Core\Theme\ThemeManagerInterface;
+use Drupal\Core\StringTranslation\StringTranslationTrait;
 
 /**
  * Wrapper methods for Agile Slide Viewer API methods.
@@ -21,6 +21,8 @@ use Drupal\Core\Theme\ThemeManagerInterface;
  * @ingroup agile_slide_viewer
  */
 class AgileSlideViewerService {
+
+  use StringTranslationTrait;
 
   /**
    * The module handler service.
@@ -201,34 +203,34 @@ class AgileSlideViewerService {
 
     $form['title_slide'] = [
       '#type' => 'fieldset',
-      '#title' => t('Title Slide')
+      '#title' => $this->t('Title Slide')
     ];
 
     $form['title_slide']['hastitle'] = [
       '#type' => 'checkbox',
-      '#title' => t('Use Title Slide'),
-      '#description' => t("Provide a title slide. This must be checked for the values below to be visible."),
+      '#title' => $this->t('Use Title Slide'),
+      '#description' => $this->t("Provide a title slide. This must be checked for the values below to be visible."),
       '#default_value' => $default_values['title_slide']['hastitle'],
     ];
 
 
     $form['title_slide']['title'] = [
       '#type' => 'textfield',
-      '#title' => t('Title'),
-      '#description' => t("Appears on the title slide"),
+      '#title' => $this->t('Title'),
+      '#description' => $this->t("Appears on the title slide"),
       '#default_value' => $default_values['title_slide']['title'],
     ];
 
     $form['title_slide']['subtitle'] = [
       '#type' => 'textfield',
-      '#title' => t('Subtitle'),
-      '#description' => t("Appears on the title slide"),
+      '#title' => $this->t('Subtitle'),
+      '#description' => $this->t("Appears on the title slide"),
       '#default_value' => $default_values['title_slide']['subtitle'],
     ];
 
     $form['title_slide']['introduction'] = [
       '#type' => 'text_format',
-      '#title' => t('Introduction'),
+      '#title' => $this->t('Introduction'),
       '#description' => 'Text for the title slide.',
       '#format' => $default_values['title_slide']['introduction']['format'],
       '#default_value' =>  $default_values['title_slide']['introduction']['value']
@@ -236,15 +238,15 @@ class AgileSlideViewerService {
 
     $form['title_slide']['buttonText'] = [
       '#type' => 'textfield',
-      '#title' => t('Button Text'),
-      '#description' => t("Text for the call to action button"),
+      '#title' => $this->t('Button Text'),
+      '#description' => $this->t("Text for the call to action button"),
       '#default_value' => $default_values['title_slide']['buttonText'],
     ];
 
     $form['slidesperrow'] = [
       '#type' => 'textfield',
-      '#title' => t('Items per slide'),
-      '#description' => t("The number of items to appear on each slide."),
+      '#title' => $this->t('Items per slide'),
+      '#description' => $this->t("The number of items to appear on each slide."),
       '#default_value' => $default_values['slidesperrow'],
       '#size' => 2,
       '#maxlength' => 2
@@ -252,44 +254,44 @@ class AgileSlideViewerService {
 
     $form['centerMode'] = [
       '#type' => 'checkbox',
-      '#title' => t('Centre Mode'),
-      '#description' => t("Centres slides in container."),
+      '#title' => $this->t('Centre Mode'),
+      '#description' => $this->t("Centres slides in container."),
       '#default_value' => $default_values['centermode'],
     ];
 
 
     $form['autoplay'] = [
       '#type' => 'checkbox',
-      '#title' => t('Autoplay'),
-      '#description' => t("Play slideshow without user interaction."),
+      '#title' => $this->t('Autoplay'),
+      '#description' => $this->t("Play slideshow without user interaction."),
       '#default_value' => $default_values['autoplay'],
     ];
 
     $form['autoplaySpeed'] = [
       '#type' => 'textfield',
-      '#title' => t('Autoplay speed'),
-      '#description' => t("Autoplay speed in milliseconds (1000ms = 1s)."),
+      '#title' => $this->t('Autoplay speed'),
+      '#description' => $this->t("Autoplay speed in milliseconds (1000ms = 1s)."),
       '#default_value' => $default_values['autoplaySpeed'],
     ];
 
     $form['fade'] = [
       '#type' => 'checkbox',
-      '#title' => t('Crossfade'),
-      '#description' => t("Use a crossfade effect between slides."),
+      '#title' => $this->t('Crossfade'),
+      '#description' => $this->t("Use a crossfade effect between slides."),
       '#default_value' => $default_values['fade'],
     ];
 
     $form['speed'] = [
       '#type' => 'textfield',
-      '#title' => t('Transition speed'),
-      '#description' => t("Crossfade / swipe speed in milliseconds (1000ms = 1s)."),
+      '#title' => $this->t('Transition speed'),
+      '#description' => $this->t("Crossfade / swipe speed in milliseconds (1000ms = 1s)."),
       '#default_value' => $default_values['speed'],
     ];
 
     $form['infinite'] = [
       '#type' => 'checkbox',
-      '#title' => t('Infinite loop'),
-      '#description' => t("Loops from the end back to the beginning."),
+      '#title' => $this->t('Infinite loop'),
+      '#description' => $this->t("Loops from the end back to the beginning."),
       '#default_value' => $default_values['infinite'],
     ];
 
@@ -327,7 +329,8 @@ class AgileSlideViewerService {
       $library_path = \Drupal::service('library.libraries_directory_file_finder')->find('imagesloaded/imagesloaded.pkgd.min.js');
     }
     elseif ($this->moduleHandler->moduleExists('libraries')) {
-      $library_path = libraries_get_path('imagesloaded') . '/imagesloaded.pkgd.min.js';
+      $libfinder = \Drupal::service('library.libraries_directory_file_finder');
+      $library_path = $libfinder->find('imagesloaded/imagesloaded.pkgd.min.js');
     }
     else {
       $library_path = 'libraries/imagesloaded/imagesloaded.pkgd.min.js';

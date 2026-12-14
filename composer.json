@@ -3,7 +3,7 @@
     "description": "A Drupal module that provides a slide viewer as a View and custom web component. Uses Slick Carousel as its core component. ",
     "type": "drupal-module",
     "require": {
-        "php": ">=7.4"
+        "php": ">=8.4"
     },
     "license": "MIT"
 }

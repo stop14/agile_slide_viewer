@@ -12,20 +12,16 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\views\Plugin\views\display\DisplayPluginBase;
 use Drupal\views\Plugin\views\style\StylePluginBase;
 use Drupal\views\ViewExecutable;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\views\Attribute\ViewsStyle;
 
-/**
- * Style plugin to render each item in a Slide Viewer Layout.
- *
- * @ingroup views_style_plugins
- *
- * @ViewsStyle(
- *   id = "agile_slide_viewer",
- *   title = @Translation("Agile Slide Viewer"),
- *   help = @Translation("Display the results as a series of slides."),
- *   theme = "views_view_agile_slide_viewer",
- *   display_types = {"normal"}
- * )
- */
+#[ViewsStyle(
+  id: 'agile_slide_viewer',
+  title: new TranslatableMarkup('Agile Slide Viewer'),
+  help: new TranslatableMarkup('Display the results as a series of slides.'),
+  theme: 'views_view_agile_slide_viewer',
+  display_types: ['normal'],
+)]
 class AgileSlideViewer extends StylePluginBase {
 
   /**
@@ -49,7 +45,7 @@ class AgileSlideViewer extends StylePluginBase {
    */
   protected $usesGrouping = FALSE;
 
-  public function init(ViewExecutable $view, DisplayPluginBase $display, array &$options = NULL) {
+  public function init(ViewExecutable $view, DisplayPluginBase $display, ?array &$options = NULL) {
     parent::init($view, $display, $options);
   }
 

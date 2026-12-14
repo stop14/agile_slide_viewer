@@ -9,6 +9,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "slick-carousel": "^1.8.1"
+    "slick-carousel": "^2.0.0"
   }
 }
